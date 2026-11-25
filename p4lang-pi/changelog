@@ -4,6 +4,12 @@ p4lang-pi (0.1.7-1) unstable; urgency=medium
 
  -- P4lang Authors <p4-dev@p4.org>  Wed, 02 Dec 2026 16:41:51 +0000
 
+p4lang-pi (0.1.6-3) unstable; urgency=medium
+
+  * Build test_rpc_target only with the internal RPC target
+
+ -- Bryan Richter <b@chreekat.net>  Wed, 25 Nov 2026 08:29:05 +0200
+
 p4lang-pi (0.1.6-2) unstable; urgency=medium
 
   * Drop the patches 0.1.6 no longer needs
