@@ -1,3 +1,11 @@
+p4lang-p4c (1.2.5.20-1) unstable; urgency=medium
+
+  * New upstream release
+  * Drop the patches 1.2.5.20 merged upstream
+  * Use the system Boost.Multiprecision headers
+
+ -- Bryan Richter <b@chreekat.net>  Fri, 11 Dec 2026 13:07:27 +0200
+
 p4lang-p4c (1.2.5.17-8) unstable; urgency=medium
 
   * Link a preinstalled bdwgc as FindLibGc finds it

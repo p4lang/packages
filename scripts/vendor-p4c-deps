@@ -17,8 +17,8 @@
 # p4lang-p4c/changelog.
 #
 # p4c fetches these during its CMake build, which a sandboxed .deb build cannot
-# do. We fetch them ahead of time instead. abseil and protobuf tarballs are
-# verified against p4c's declared SHA256; p4runtime and inja are pinned by
+# do. We fetch them ahead of time instead. abseil, protobuf and p4runtime
+# tarballs are verified against p4c's declared SHA256; inja is pinned by
 # commit only, so the commit id in the archive URL is the integrity anchor.
 
 set -Eeuo pipefail
@@ -40,7 +40,7 @@ ver="${deb_version%-*}"
 # enclosing CMake code runs, so these are scattered rather than central.
 abseil_cmake="cmake/Abseil.cmake"
 protobuf_cmake="cmake/Protobuf.cmake"
-p4runtime_cmake="CMakeLists.txt"
+p4runtime_cmake="cmake/P4Runtime.cmake"
 inja_cmake="backends/p4tools/modules/testgen/CMakeLists.txt"
 
 #
@@ -74,7 +74,8 @@ abseil_version=$(declared "abseil version ($abseil_cmake)" "$(declared_var "$abs
 abseil_sha=$(declared "abseil sha256 ($abseil_cmake)" "$(declared_field "$abseil_cmake" abseil URL_HASH)")
 protobuf_version=$(declared "protobuf version ($protobuf_cmake)" "$(declared_var "$protobuf_cmake" P4C_PROTOBUF_VERSION)")
 protobuf_sha=$(declared "protobuf sha256 ($protobuf_cmake)" "$(declared_field "$protobuf_cmake" protobuf URL_HASH)")
-p4runtime_commit=$(declared "p4runtime commit ($p4runtime_cmake)" "$(declared_field "$p4runtime_cmake" p4runtime GIT_TAG)")
+p4runtime_url=$(declared "p4runtime URL ($p4runtime_cmake)" "$(declared_field "$p4runtime_cmake" p4runtime URL)")
+p4runtime_sha=$(declared "p4runtime sha256 ($p4runtime_cmake)" "$(declared_field "$p4runtime_cmake" p4runtime URL_HASH)")
 inja_commit=$(declared "inja commit ($inja_cmake)" "$(declared_field "$inja_cmake" inja GIT_TAG)")
 
 #
@@ -110,7 +111,7 @@ vendor_tarball "$srctree/protobuf" "$(component protobuf)" \
 
 # We haven't packaged p4runtime yet.
 vendor_tarball "$srctree/p4runtime" "$(component p4runtime)" \
-    "https://github.com/p4lang/p4runtime/archive/${p4runtime_commit}.tar.gz"
+    "$p4runtime_url" "$p4runtime_sha"
 
 # The test tools render test templates with inja, which Ubuntu doesn't ship.
 vendor_tarball "$srctree/inja" "$(component inja)" \
