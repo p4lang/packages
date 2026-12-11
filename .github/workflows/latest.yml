@@ -22,6 +22,9 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -114,3 +117,19 @@ jobs:
           OSC_USERNAME: ${{ vars.OBS_USERNAME }}
           OSC_PASSWORD: ${{ secrets.OBS_PASSWORD }}
         run: just upload-stack
+
+      # Nothing retries a failed release on its own, so make someone look.
+      - name: Open an issue for the failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PACKAGE: ${{ steps.input.outputs.package }}
+          TAG: ${{ steps.input.outputs.tag }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh issue create \
+            --title "Generate latest release failed for $PACKAGE $TAG" \
+            --assignee chreekat \
+            --label bug \
+            --body "Run: $RUN_URL"
